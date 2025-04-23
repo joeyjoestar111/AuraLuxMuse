@@ -3,6 +3,7 @@ import os
 import json
 
 def list_to_json(data_list, file_path):
+    os.makedirs(os.path.dirname(file_path), exist_ok=True)  # Create the directory if it doesn't exist
     with open(file_path, 'w', encoding='utf-8') as json_file:
         json.dump(data_list, json_file, indent=4, ensure_ascii=False)
 
@@ -24,12 +25,9 @@ def process_subtrack(cuedata):
     return cuedata_dict
 
 
-file_path = 'data/timecode'
-
+file_path = '../data/original_timecode'
 
 xml_files = [f for f in os.listdir(file_path) if f.endswith('.xml')]
-
-
 
 for file in xml_files:
     cues = []
@@ -43,9 +41,33 @@ for file in xml_files:
 
     
     for child in root:
-        if 'Timecode' in child.tag:
-            print('Timecode Num:', child.attrib['index'])
-            length = child.attrib['lenght']
+        # print(child.tag)
+        if 'Timecodes' in child.tag:
+            complete_track = []
+            for timecode in child:
+                # print('Timecode Num:', timecode.attrib['index'])
+                # length = child.attrib['lenght']
+
+                for track in timecode:
+                    subtracks = []
+                    single_track = {}
+                    for item in track:
+                        if 'Object' in item.tag:
+                            nums = []
+                            for num in item:
+                                nums.append(num.text)
+                            single_track['Object'] = {'name': item.attrib['name'], 'No': nums}
+                        elif 'SubTrack' in item.tag:
+                            subtrack = {}
+                            subtrack['index'] = item.attrib['index']
+                            subtrack['Event'] = []
+                            for event in item:
+                                subtrack['Event'].append(process_subtrack(event))
+                            subtracks.append(subtrack)
+                    single_track['Subtrack'] = subtracks
+                complete_track.append(single_track)
+                
+        elif 'Timecode' in child.tag:
             complete_track = []
             for track in child:
                 subtracks = []
@@ -68,7 +90,7 @@ for file in xml_files:
 
 
 
-    pth = f'data/timecode_json/{filename}.json'
+    pth = f'../data/timecode/{filename}.json'
     list_to_json(complete_track, pth)
                     
                                 
