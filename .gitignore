@@ -6,6 +6,10 @@ data/
 
 outputs/
 
+outputs_pamoe/
+
+outputs_onehot/
+
 machine_learning/
 
 *.pyc

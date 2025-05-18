@@ -13,6 +13,9 @@ from sklearn.metrics import mean_squared_error, mean_absolute_error
 import xgboost as xgb
 import pickle
 
+
+embedding = Embedding()
+
 max_len = 512
 # 数据路径
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -42,6 +45,15 @@ for item in os.listdir(audio_path):
         vgg_feature = vgg(audio_feature.to(torch.device("cpu")))
         vgg_feature = vgg_feature.to(device)
         # print(vgg_feature)
-
-        print("MetaData:", torch.round(metadata_predictor(vgg_feature)).int())
+        predict = torch.round(metadata_predictor(vgg_feature)).int()
+        print("MetaData:", predict)
         # print("CueData:", torch.round(cuedata_predictor(vgg_feature)))
+        metadata, audiodata = [], []
+        timelist = embedding.get_timelist(os.path.join(cue_path, filename + ".json"))
+        for time in timelist:
+            time = float(time) / 30 / 0.96
+            if time > len(vgg_feature):
+                continue
+        for i in range(len(vgg_feature)):
+            count = sum(1.0 for time in timelist if i <= float(time) / 30 / 0.96 < i + 1)
+            metadata.append(count)

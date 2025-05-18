@@ -1,6 +1,6 @@
 import json
 import os
-import itertools
+from tqdm import tqdm
 
 cue_path1 = '../data/cue_sequence'
 # cue_path2 = '../data/val/cue_json'
@@ -16,13 +16,14 @@ final_cue_list = []
 
 for item in os.listdir(timecode_path1):
     file_name = item[:-5]
+
     print(f"Processing: {file_name}")
     
     with open(os.path.join(timecode_path1, file_name + '.json'), 'r') as f:
         timecodes = json.load(f)
     
     seen_numbers = set()
-    for timecode in timecodes:
+    for timecode in tqdm(timecodes, desc=f"Processing Timecodes"):
         subtrack = timecode['Subtrack']
         timecode_list = []
         for item in subtrack:
@@ -65,7 +66,7 @@ for item in os.listdir(timecode_path1):
     with open(os.path.join(timecode_output_path, file_name+'.json'), 'w') as output_file:
         json.dump(timecode_list, output_file, indent=4)
 
-print(len(final_cue_list), total_cnt)
+print(len(final_cue_list), total_cnt, cnt)
 output_file_path = os.path.join(all_cue_path, 'cue_corpus.json')
 with open(output_file_path, 'w') as output_file:
     json.dump(final_cue_list, output_file, indent=4)

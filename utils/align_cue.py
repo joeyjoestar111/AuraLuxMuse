@@ -10,11 +10,15 @@ aligned_cue_path = '../data/cue_aligned'
 def process_one_file(item):
     file_name = item[:-5]  # Remove the .json extension
     aligned_file = os.path.join(aligned_cue_path, file_name + '.json')
-    if os.path.exists(aligned_file):
-        return f"Skipped: {file_name}"
+    # if os.path.exists(aligned_file):
+    #     return f"Skipped: {file_name}"
 
     print(f"Processing: {file_name}")
-
+    cue_files = [f for f in os.listdir(aligned_cue_path) if f.endswith('.json')]
+    for f in cue_files:
+        if file_name in f:
+            print("Already Processed!")
+            return f"Skipped: {file_name}"
     try:
         with open(os.path.join(timecode_path, item), 'r') as f:
             timecodes = json.load(f)
@@ -29,9 +33,12 @@ def process_one_file(item):
                 cue_list = []
                 time_list = []
                 for item1 in event:
+                    if item1 is None:
+                        continue
                     if 'cue' not in item1:
                         continue
                     cue_list.append([item1['cue'][-2], item1['cue'][-1]])
+
                     time_list.append(item1['time'])
 
                 for i in range(len(cue_list)):
@@ -44,18 +51,26 @@ def process_one_file(item):
 
                     if cue_filename not in cue_cache:
                         if not os.path.exists(cue_filepath):
-                            continue
+                            if not os.path.exists(os.path.join(cue_path, file_name + '_0.json')):
+                                continue
+                            else:
+                                cue_filename = file_name + '_0.json'
+                                cue_filepath = os.path.join(cue_path, cue_filename)
                         with open(cue_filepath, 'r') as f:
                             cue_cache[cue_filename] = json.load(f)
                     cue = cue_cache[cue_filename]
 
                     for item1 in cue:
                         for item2 in item1:
+                            print(item2['Number']["number"], cue_num)
                             if item2['Number']["number"] == cue_num:
+                                cuedata= item2.get('CueDatas', 0)
+                                if cuedata == 0:
+                                    continue
                                 final_cue_item = {
                                     "number": cue_num,
                                     "time": time_num,
-                                    "CueDatas": item2.get('CueDatas', 0)
+                                    "CueDatas": cuedata
                                 }
                                 final_cue.append(final_cue_item)
                                 break

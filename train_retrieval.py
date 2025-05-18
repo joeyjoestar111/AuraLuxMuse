@@ -13,6 +13,7 @@ from models.timecode_predictor import LAMP, contrastive_loss
 import xgboost as xgb
 import pickle
 from models.cue_predictor import VGG
+from tqdm import tqdm
 
 max_len = 512
 
@@ -26,6 +27,8 @@ cuedata_num_list, audio_data = [], []
 
 for item in os.listdir(audio_path): 
     filename = item[:-4]
+    if filename == 'lianyungang':
+        continue
     ap = AudioProcessing(audio_path)
     if item.endswith('.wav') or item.endswith('.mp3'):
         # Mel频谱特征: [frames, 1, 96, 64]
@@ -40,22 +43,24 @@ for item in os.listdir(audio_path):
         for cue in cue_feature:
             time = cue[0]
             cuedata_num = cue[1]
+            if time > vgg_feature.shape[0]:
+                continue
             # audio_data: [len(cue), 128]
             audio_data.append(vgg_feature[int(time)].detach().unsqueeze(0))
             # cuedatas_feature: [len(cue), len(cuedatas), 3]
-            cuedata_feature = [cuedatas for cuedatas in cue[2]]
+            cuedata_feature = [cuedatas for cuedatas in cue[-1]]
 
             if len(cuedata_feature) < max_len:
-                cuedata_feature.extend([[0, 0, 0]] * (max_len - len(cuedata_feature))) 
+                cuedata_feature.extend([[0] * 2] * (max_len - len(cuedata_feature))) 
             else:
                 cuedata_feature = cuedata_feature[:max_len] 
             lighting_data.append(torch.tensor(cuedata_feature, dtype = torch.float32).unsqueeze(0))
 
-
 audio_data = torch.cat(audio_data, dim=0).detach().to(torch.device("cuda"))
 lighting_data = torch.cat(lighting_data, dim=0).detach().to(torch.device("cuda"))
 
-model = LAMP().to(device)
+model = LAMP(music_type=1, lighting_type=1, input_dim = 2).to(device)
+
 
 class AudioLightingDataset(torch.utils.data.Dataset):
     def __init__(self, audio_data, lighting_data):
@@ -70,10 +75,10 @@ class AudioLightingDataset(torch.utils.data.Dataset):
 
 # 数据加载器
 dataset = AudioLightingDataset(audio_data, lighting_data)
-dataloader = DataLoader(dataset, batch_size=32, shuffle=True, collate_fn=None)
-optimizer = optim.AdamW(model.parameters(), lr=1e-4, weight_decay=1e-4)
+dataloader = DataLoader(dataset, batch_size=128, shuffle=True, collate_fn=None)
+optimizer = optim.AdamW(model.parameters(), lr=5e-4, weight_decay=1e-4)
 
-num_epochs = 100
+num_epochs = 500
 for epoch in range(num_epochs):
     model = model.to(device)
     model.train()
@@ -96,5 +101,5 @@ for epoch in range(num_epochs):
 
     print(f"Epoch {epoch+1}/{num_epochs}, Loss: {total_loss / len(dataloader)}")
 
-torch.save(model.state_dict(), "./checkpoints/LAMP_model.pth")
-print("Checkpoint Successful Saved")
+torch.save(model.state_dict(), "./checkpoints/LAMP.pth")
+print("LAMP Checkpoint Successful Saved")

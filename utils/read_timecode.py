@@ -14,20 +14,21 @@ def process_subtrack(cuedata):
     cuedata_dict['command'] = cuedata.get('command')
     cuedata_dict['pressed'] = cuedata.get('pressed')
     cuedata_dict['step'] = cuedata.get('step')
-    
+    if len(cuedata) == 0:
+        return None
     for item in cuedata:
         if 'Cue' in item.tag:
             nums = []
             for num in item:
                 nums.append(num.text)
             cuedata_dict['cue'] = nums
-    
     return cuedata_dict
 
 
 file_path = '../data/original_timecode'
 
 xml_files = [f for f in os.listdir(file_path) if f.endswith('.xml')]
+
 
 for file in xml_files:
     cues = []
@@ -39,11 +40,12 @@ for file in xml_files:
     tree = ET.parse(file)
     root = tree.getroot()
 
+    complete_track = []
     
     for child in root:
         # print(child.tag)
         if 'Timecodes' in child.tag:
-            complete_track = []
+            
             for timecode in child:
                 # print('Timecode Num:', timecode.attrib['index'])
                 # length = child.attrib['lenght']
@@ -65,7 +67,7 @@ for file in xml_files:
                                 subtrack['Event'].append(process_subtrack(event))
                             subtracks.append(subtrack)
                     single_track['Subtrack'] = subtracks
-                complete_track.append(single_track)
+                    complete_track.append(single_track)
                 
         elif 'Timecode' in child.tag:
             complete_track = []
@@ -83,12 +85,13 @@ for file in xml_files:
                         subtrack['index'] = item.attrib['index']
                         subtrack['Event'] = []
                         for event in item:
-                            subtrack['Event'].append(process_subtrack(event))
+                            if process_subtrack(event) == None:
+                                continue
+                            else:
+                                subtrack['Event'].append(process_subtrack(event))
                         subtracks.append(subtrack)
-                single_track['Subtrack'] = subtracks
-            complete_track.append(single_track)
-
-
+                    single_track['Subtrack'] = subtracks
+                complete_track.append(single_track)
 
     pth = f'../data/timecode/{filename}.json'
     list_to_json(complete_track, pth)
