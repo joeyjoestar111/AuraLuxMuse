@@ -27,10 +27,14 @@ all_audio_features, all_num_features, lighting_data = [], [], []
 cuedata_num_list, audio_data = [], []
 preference_data = []
 
+cnt = 0
 for item in os.listdir(audio_path): 
+    # cnt += 1
+    # if(cnt > 1):
+    #     break
     filename = item[:-4]
-    # if filename == 'lianyungang':
-    #     continue
+    if filename == 'lianyungang':
+        continue
     ap = AudioProcessing(audio_path)
     if item.endswith('.wav') or item.endswith('.mp3'):
         # Mel频谱特征: [frames, 1, 96, 64]

@@ -18,8 +18,10 @@ for item in os.listdir(timecode_path1):
     file_name = item[:-5]
 
     print(f"Processing: {file_name}")
+    if file_name == 'weilai' or file_name == 'show2_':
+        continue
     
-    with open(os.path.join(timecode_path1, file_name + '.json'), 'r') as f:
+    with open(os.path.join(timecode_path1, file_name + '.json'), 'r', encoding='utf-8') as f:
         timecodes = json.load(f)
     
     seen_numbers = set()
@@ -30,15 +32,21 @@ for item in os.listdir(timecode_path1):
             event = item['Event']
             cue_list = []
             for item1 in event:
-                if 'cue' not in item1.keys():
+                if item1 is None or 'cue' not in item1 or not isinstance(item1['cue'], list) or len(item1['cue']) < 2:
                     continue
                 cue_sequence = item1['cue'][-2]
                 specific_cue = item1['cue'][-1]
                 
                 if not os.path.exists(os.path.join(cue_path1, file_name + '_' + cue_sequence + '.json')):
-                    cue_sequence = "1"
-                with open(os.path.join(cue_path1, file_name + '_' + cue_sequence + '.json'), 'r') as f:
-                    cue = json.load(f)
+                    cue_sequence = "0"
+                
+                cue_file = os.path.join(cue_path1, file_name + '_' + cue_sequence + '.json')
+                try:
+                    with open(cue_file, 'r', encoding='utf-8') as f:
+                        cue = json.load(f)
+                except (json.JSONDecodeError, OSError) as e:
+                    print(f"Warning: failed to parse {cue_file}: {e}")
+                    continue
                 
                 for c in cue:
                     if c[0]['Number']['number'] == specific_cue:

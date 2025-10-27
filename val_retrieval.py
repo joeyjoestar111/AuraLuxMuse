@@ -9,15 +9,31 @@ from models.timecode_predictor import LAMP, contrastive_loss
 from models.cue_predictor import VGG
 import json
 from models.metric import calculate_fid_from_features
+import time
+import argparse
 
 max_len = 512
+
+# 解析命令行参数
+parser = argparse.ArgumentParser(description='Validation script for retrieval with alignment type selection')
+parser.add_argument('--alignment_type', type=str, default='hard', choices=['hard', 'soft'],
+                    help='Alignment type: hard (LAMP_model.pth) or soft (LAMP_SoftAlignment.pth)')
+args = parser.parse_args()
 
 embedding = Embedding()
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 audio_path='/data/dengjunyu/work/LightMuse/data/val/audio'
 cue_path='/data/dengjunyu/work/LightMuse/data/val/cue_aligned'
 cue_corpus_path = '/data/dengjunyu/work/LightMuse/data/cue_corpus.json'
-lamp_path = '/data/dengjunyu/work/LightMuse/checkpoints/LAMP_model.pth'
+
+# 根据alignment_type参数选择模型路径
+if args.alignment_type == 'hard':
+    lamp_path = '/data/dengjunyu/work/LightMuse/checkpoints/LAMP_model.pth'
+else:  # soft
+    lamp_path = '/data/dengjunyu/work/LightMuse/checkpoints/LAMP_SoftAlignment.pth'
+
+print(f"Using alignment type: {args.alignment_type}")
+print(f"Model path: {lamp_path}")
 
 cue_corpus = []
 FLD = []
@@ -41,6 +57,9 @@ model.eval()
 # 所有Cue库的Embedding
 # cue_corpus = cue_corpus.float()
 batch_size = 32
+inference_times = []
+all_final_cue = []
+
 # cue_corpus_chunks = torch.split(cue_corpus, batch_size)
 # cue_corpus_list = []
 # with torch.no_grad():  
@@ -50,6 +69,8 @@ batch_size = 32
 # cue_corpus = torch.cat(cue_corpus_list, dim=0)
 
 def retrieve_top_k_cues(audio_waveform, cue_corpus, k=1):
+
+
     music_feature = model.music_encoder(audio_waveform) 
     cue_corpus = model.lighting_encoder(cue_corpus)
     cue_corpus_pooled = cue_corpus.mean(dim=1)
@@ -58,10 +79,14 @@ def retrieve_top_k_cues(audio_waveform, cue_corpus, k=1):
 
 
     # 获取前K个最高的索引
+    
     top_k_values, top_k_indices = torch.topk(similarity, k=k)
 
     return top_k_indices.tolist()[0]  # 返回前K个cue的索引
 
+
+torch.cuda.synchronize()
+start = time.perf_counter()
 for item in os.listdir(audio_path): 
     filename = item[:-4]
     ap = AudioProcessing(audio_path)
@@ -78,16 +103,17 @@ for item in os.listdir(audio_path):
         timelist = embedding.get_timelist(os.path.join(cue_path, filename + ".json"))
         true_cue = embedding.get_cue_embedding(os.path.join(cue_path, filename + ".json"))
         true_cue_embedding = []
-        for time in timelist:
-            time = float(time) / 30 / 0.96
-            if time > len(vgg_feature):
+        for my_time in timelist:
+            my_time = float(my_time) / 30 / 0.96
+            if my_time > len(vgg_feature):
                 continue
-            audiodata.append(vgg_feature[int(time)].detach().unsqueeze(0))
+            audiodata.append(vgg_feature[int(my_time)].detach().unsqueeze(0))
         for i in range(len(vgg_feature)):
-            count = sum(1.0 for time in timelist if i <= float(time) / 30 / 0.96 < i + 1)
+            count = sum(1.0 for my_time in timelist if i <= float(my_time) / 30 / 0.96 < i + 1)
             metadata.append(count)
+
         for cue in true_cue:
-            time = cue[0]
+            my_time = cue[0]
             cuedata_num = cue[1]
             # audio_data: [len(cue), 128]
             # cuedatas_feature: [len(cue), len(cuedatas), 3]
@@ -176,7 +202,9 @@ for item in os.listdir(audio_path):
         fld = calculate_fid_from_features(true_cue_embedding, final_cue_embedding)
         print("FLD, ", fld)
         FLD.append(fld)
-        cue_output_dir = "./outputs/cue"
+        
+        # 根据alignment_type参数设置输出目录
+        cue_output_dir = f"./outputs_{args.alignment_type}/cue"
         os.makedirs(cue_output_dir, exist_ok=True)
 
         output_path = os.path.join(cue_output_dir, f"{filename}.json")
@@ -185,15 +213,17 @@ for item in os.listdir(audio_path):
         with open(output_path, "w", encoding="utf-8") as f:
             json.dump(final_cue, f, indent=4, ensure_ascii=False)
 
+        all_final_cue.extend(final_cue)
+
         print(f"Filtered cues saved to {output_path}")
 
         # 准备输出timecode
-        timecode_output_dir = "./outputs/timecode"
+        timecode_output_dir = f"./outputs_{args.alignment_type}/timecode"
         os.makedirs(timecode_output_dir, exist_ok=True)
         final_timecode = []
-        for (time, timecode) in zip(timelist, timecode_idxs):
+        for (time1, timecode) in zip(timelist, timecode_idxs):
             new_timecode = {
-                "time": time,
+                "time": time1,
                 "cue": [1, 1, timecode]
             }
             final_timecode.append(new_timecode)
@@ -201,6 +231,19 @@ for item in os.listdir(audio_path):
         with open(output_path, "w", encoding="utf-8") as f:
             json.dump(final_timecode, f, indent=4, ensure_ascii=False)
         print(f"Final timecode saved to {output_path}")
+
+torch.cuda.synchronize()
+end = time.perf_counter()
+
+inference_time = end - start
+
+avg_time = inference_time / 3
+
+throughput2 = len(all_cue) / inference_time
+
+print(f"\n===== Inference Performance =====")
+print(f"Average inference time: {avg_time :.2f} s")
+print(f"Throughput2: {throughput2:.2f} cue/s")
 
 # 输出平均的FLD值
 print("Average FLD: ", sum(FLD) / len(FLD))

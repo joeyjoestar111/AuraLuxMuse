@@ -4,6 +4,10 @@ checkpoints/
 
 data/
 
+all_outputs/
+
+ablations/
+
 outputs/
 
 outputs_pamoe/
