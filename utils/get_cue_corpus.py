@@ -3,9 +3,7 @@ import os
 from tqdm import tqdm
 
 cue_path1 = '../data/cue_sequence'
-# cue_path2 = '../data/val/cue_json'
 timecode_path1 = '../data/timecode'
-# timecode_path2 = '../data/val/timecode_json'
 all_cue_path = '../data'
 timecode_output_path = '../data/processed_timecode'
 
@@ -18,7 +16,7 @@ for item in os.listdir(timecode_path1):
     file_name = item[:-5]
 
     print(f"Processing: {file_name}")
-    if file_name == 'weilai' or file_name == 'show2_':
+    if file_name == 'weilai':
         continue
     
     with open(os.path.join(timecode_path1, file_name + '.json'), 'r', encoding='utf-8') as f:

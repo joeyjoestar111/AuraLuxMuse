@@ -1,0 +1,2397 @@
+[
+    {
+        "number": 1,
+        "CueDatas": [
+            {
+                "fixture_id": 102,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 102,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 102,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 102,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 102,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 103,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 103,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 103,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 103,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 103,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 105,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 105,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 105,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 105,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 105,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 107,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 107,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 107,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 107,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 107,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 109,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 109,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 109,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 109,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 109,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 111,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 111,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 111,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 111,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 111,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 113,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 113,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 113,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 113,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 113,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 115,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 115,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 115,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 115,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 115,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 117,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 117,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 117,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 117,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 117,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 119,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 119,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 119,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 119,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 119,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 128,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 128,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 128,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 128,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 128,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 132,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 132,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 132,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 132,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 132,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 136,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 136,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 136,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 136,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 136,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 139,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 139,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 139,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 139,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 139,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 141,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 141,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 141,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 141,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 141,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 143,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 143,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 143,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 143,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 143,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 145,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 145,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 145,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 145,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            }
+        ]
+    },
+    {
+        "number": 2,
+        "CueDatas": [
+            {
+                "fixture_id": 102,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 102,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 102,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 102,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 102,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 103,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 103,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 103,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 103,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 103,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 105,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 105,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 105,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 105,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 105,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 107,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 107,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 107,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 107,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 107,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 109,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 109,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 109,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 109,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 109,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 111,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 111,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 111,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 111,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 111,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 113,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 113,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 113,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 113,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 113,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 115,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 115,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 115,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 115,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 115,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 117,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 117,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 117,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 117,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 117,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 119,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 119,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 119,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 119,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 119,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 128,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 128,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 128,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 128,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 128,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 132,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 132,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 132,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 132,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 132,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 136,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 136,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 136,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 136,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 136,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 139,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 139,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 139,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 139,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 139,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 141,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 141,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 141,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 141,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 141,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 143,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 143,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 143,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 143,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 143,
+                "attribute_name": "COLORRGB5",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 145,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 145,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 145,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 145,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            }
+        ]
+    },
+    {
+        "number": 3,
+        "CueDatas": [
+            {
+                "fixture_id": 133,
+                "attribute_name": "COLORRGB1",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 133,
+                "attribute_name": "COLORRGB2",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 133,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 133,
+                "attribute_name": "PAN",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 133,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 133,
+                "attribute_name": "ZOOM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 142,
+                "attribute_name": "COLORRGB1",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 142,
+                "attribute_name": "COLORRGB2",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 142,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 142,
+                "attribute_name": "GOBO1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 142,
+                "attribute_name": "ZOOM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1_POS",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB1",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB2",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1_POS",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB1",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB2",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1_POS",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB1",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB2",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1_POS",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB1",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB2",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1_POS",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB1",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB2",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1_POS",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB1",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB2",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1_POS",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB1",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB2",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1_POS",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB1",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB2",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1_POS",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB1",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB2",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1_POS",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB1",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB2",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            }
+        ]
+    },
+    {
+        "number": 4,
+        "CueDatas": [
+            {
+                "fixture_id": 1023,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "PAN",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "PTSPEED",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB2",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB3",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLOR1",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1_POS",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "PRISMA1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "PRISMA1_POS",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "PRISMA2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "PRISMA2_POS",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "FROST",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "SHUTTER",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "FOCUS",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "FIXTUREGLOBALRESET",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "PAN",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "PTSPEED",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLORRGB3",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "COLOR1",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO1_POS",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "GOBO2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "PRISMA1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "PRISMA1_POS",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "PRISMA2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "PRISMA2_POS",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "FROST",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "SHUTTER",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "FOCUS",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "FIXTUREGLOBALRESET",
+                "value": 0.0
+            }
+        ]
+    },
+    {
+        "number": 5,
+        "CueDatas": [
+            {
+                "fixture_id": 101,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 101,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 101,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 101,
+                "attribute_name": "ZOOM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 104,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 104,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 104,
+                "attribute_name": "TILT",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 106,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 106,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 106,
+                "attribute_name": "TILT",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 108,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 108,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 108,
+                "attribute_name": "TILT",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 110,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 110,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 110,
+                "attribute_name": "TILT",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 112,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 112,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 112,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 114,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 114,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 114,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 118,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 118,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 118,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 120,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 120,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 120,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 120,
+                "attribute_name": "ZOOM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 121,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 121,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 121,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 121,
+                "attribute_name": "ZOOM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 122,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 122,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 122,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 122,
+                "attribute_name": "ZOOM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 123,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 123,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 123,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 123,
+                "attribute_name": "ZOOM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 124,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 124,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 124,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 124,
+                "attribute_name": "ZOOM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 125,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 125,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 125,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 125,
+                "attribute_name": "ZOOM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 126,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 126,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 126,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 126,
+                "attribute_name": "ZOOM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 127,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 127,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 127,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 127,
+                "attribute_name": "ZOOM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 130,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 130,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 130,
+                "attribute_name": "TILT",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 134,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 134,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 134,
+                "attribute_name": "TILT",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 138,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 138,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 138,
+                "attribute_name": "TILT",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 140,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 140,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 140,
+                "attribute_name": "TILT",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 144,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 144,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 144,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 146,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 146,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 146,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 148,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 148,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 148,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 150,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 150,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 150,
+                "attribute_name": "TILT",
+                "value": 1.0
+            }
+        ]
+    },
+    {
+        "number": 6,
+        "CueDatas": [
+            {
+                "fixture_id": 1023,
+                "attribute_name": "MX",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "MY",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "MZ",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "TX",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "TY",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "TZ",
+                "value": 1.0
+            }
+        ]
+    },
+    {
+        "number": 7,
+        "CueDatas": [
+            {
+                "fixture_id": 101,
+                "attribute_name": "DIM",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 104,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 104,
+                "attribute_name": "PAN",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 104,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 104,
+                "attribute_name": "ZOOM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 106,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 106,
+                "attribute_name": "PAN",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 106,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 106,
+                "attribute_name": "ZOOM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 108,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 108,
+                "attribute_name": "PAN",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 108,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 108,
+                "attribute_name": "ZOOM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 110,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 110,
+                "attribute_name": "PAN",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 110,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 110,
+                "attribute_name": "ZOOM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 112,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 112,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 112,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 112,
+                "attribute_name": "ZOOM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 114,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 114,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 114,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 114,
+                "attribute_name": "ZOOM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "P/TSPEED",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "COLORRGB1",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "COLORRGB2",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "COLORRGB3",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "CTO",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "COLOR1",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "COLOR2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "GOBO1",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "GOBO1_POS",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "GOBO2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "ANIMATIONWHEEL",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "IRIS",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "PRISMA1",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "PRISMA1_POS",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "FROST",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "FROST2",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "ZOOM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "FOCUS",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "SHUTTER",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "SHAPER ROT",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "BLADE3B",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "BLADE3A",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "BLADE1A",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "BLADE1B",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "BLADE4A",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "BLADE4B",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "BLADE2A",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "BLADE2B",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 116,
+                "attribute_name": "FUNCTION",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 118,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 118,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 118,
+                "attribute_name": "TILT",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 118,
+                "attribute_name": "ZOOM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 120,
+                "attribute_name": "DIM",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 121,
+                "attribute_name": "DIM",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 122,
+                "attribute_name": "DIM",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 123,
+                "attribute_name": "DIM",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 124,
+                "attribute_name": "DIM",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 125,
+                "attribute_name": "DIM",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 126,
+                "attribute_name": "DIM",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 127,
+                "attribute_name": "DIM",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 130,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 130,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 130,
+                "attribute_name": "TILT",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 130,
+                "attribute_name": "ZOOM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 134,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 134,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 134,
+                "attribute_name": "TILT",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 134,
+                "attribute_name": "ZOOM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 138,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 138,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 138,
+                "attribute_name": "TILT",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 138,
+                "attribute_name": "ZOOM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 140,
+                "attribute_name": "DIM",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 140,
+                "attribute_name": "PAN",
+                "value": 0.0
+            },
+            {
+                "fixture_id": 140,
+                "attribute_name": "TILT",
+                "value": 0.0
+            }
+        ]
+    },
+    {
+        "number": 8,
+        "CueDatas": [
+            {
+                "fixture_id": 1023,
+                "attribute_name": "MX",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "MY",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "MZ",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "TX",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "TY",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "TZ",
+                "value": 1.0
+            }
+        ]
+    },
+    {
+        "number": 9,
+        "CueDatas": [
+            {
+                "fixture_id": 1023,
+                "attribute_name": "MX",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "MY",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "MZ",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "TX",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "TY",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "TZ",
+                "value": 1.0
+            }
+        ]
+    },
+    {
+        "number": 10,
+        "CueDatas": [
+            {
+                "fixture_id": 1023,
+                "attribute_name": "MX",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "MY",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "MZ",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "TX",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "TY",
+                "value": 1.0
+            },
+            {
+                "fixture_id": 1023,
+                "attribute_name": "TZ",
+                "value": 1.0
+            }
+        ]
+    }
+]

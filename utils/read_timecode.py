@@ -68,9 +68,9 @@ for file in xml_files:
                             subtracks.append(subtrack)
                     single_track['Subtrack'] = subtracks
                     complete_track.append(single_track)
-                
+                    
         elif 'Timecode' in child.tag:
-            complete_track = []
+            
             for track in child:
                 subtracks = []
                 single_track = {}

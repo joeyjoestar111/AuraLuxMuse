@@ -44,7 +44,7 @@ class MetaDataPredictor(nn.Module):
             nn.Linear(hidden_dim, hidden_dim // 2),
             nn.ReLU(),
             nn.Linear(hidden_dim // 2, output_dim),
-            nn.ReLU(),
+            nn.Softplus(),
         )
 
     def forward(self, x):

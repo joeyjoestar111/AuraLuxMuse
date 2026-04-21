@@ -17,7 +17,7 @@ def process_cuedata(cuedata):
         if 'Channel' in item.tag:
             channel = item
             if channel.get('fixture_id') == None:
-                print("NOOOOOO!")
+                # print("NOOOOOO!")
                 return None
             cuedata_dict['fixture_id'] = channel.get('fixture_id')
             cuedata_dict['attribute_name'] = channel.get('attribute_name')
@@ -29,29 +29,43 @@ def process_cuedata(cuedata):
 
 file_path = '../data/original_cue'
 
-os.makedirs('../data/cue_sequence', exist_ok=True)
+# 目标输出目录（如有多个，可扩展为列表统一检查）
+OUTPUT_DIR = '../data/cue_sequence'
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+
 xml_files = [f for f in os.listdir(file_path) if f.endswith('.xml')]
 
 for file in xml_files:
     complete_cue = []
     sinlge_cue = {}
-    print('File:', file)
-    cue_files = [[f for f in os.listdir('../data/cue_sequence') if f.endswith('.json')]]
     filename = file[:-4]
-    # 检验是否已经处理
-    processed = False
-    for f in cue_files[0]:
-        if filename in f:
-            processed = True
-            break
-    if processed:   
-        print("Already Processed")
-        continue
-            
-    # cue_files.append(filename)
-    file = file_path + '/' + file
-    tree = ET.parse(file)
+    xml_full_path = os.path.join(file_path, file)
+    tree = ET.parse(xml_full_path)
     root = tree.getroot()
+
+    # 预扫描该 XML 的所有序列索引，并检查哪些序列输出缺失
+    seq_indices = set()
+    for item in root:
+        if 'SequencePool' in item.tag:
+            for child in item:
+                if 'Sequ' in child.tag and 'index' in child.attrib:
+                    seq_indices.add(str(child.attrib['index']))
+        elif 'Sequ' in item.tag and 'index' in item.attrib:
+            seq_indices.add(str(item.attrib['index']))
+
+    missing_indices = set()
+    for idx in seq_indices:
+        output_path = f'{OUTPUT_DIR}/{filename}_{idx}.json'
+        if not os.path.exists(output_path):
+            missing_indices.add(idx)
+
+    if seq_indices and not missing_indices:
+        # 该文件的所有序列均已生成，整文件跳过
+        print(f'File {file}: all sequences already processed, skip file.')
+        continue
+
+    # 仅在需要处理时打印文件名
+    print('File:', file)
     
     # print("Root标签: ", root.tag)
     # print("Root属性: ", root.attrib['major_vers'])
@@ -63,9 +77,14 @@ for file in xml_files:
                 if 'Sequ' in child.tag:
                     if 'index' not in child.attrib:
                         continue
+                    sequ_index = str(child.attrib['index'])
+                    # 若该序列已生成，直接跳过处理
+                    if missing_indices and sequ_index not in missing_indices:
+                        print(f"Sequence {sequ_index} already exists for {filename}, skip processing.")
+                        continue
                     print('Sequence Num:', child.attrib['index'])
                     cues = []
-                    sequ_index = str(int(child.attrib['index']) + 1)
+                    # 使用 XML 中的原始 index，避免 +1 导致与 timecode 不一致
                     for cue in child:
                         complete_cue = []
                         if 'index' in cue.attrib:
@@ -86,17 +105,26 @@ for file in xml_files:
                                 elif 'MibCue' in cue_data.tag:
                                     single_cue['MibCue'] = {'number': cue_data.attrib['number'], 'sub_number': cue_data.attrib['sub_number']}
                                 elif 'CuePart' in cue_data.tag:
-                                    single_cue['CuePart'] = {'index': cue_data.attrib['index']}
-                                # print(single_cue)
+                                    continue
+                                    # single_cue['CuePart'] = {'index': cue_data.attrib['index']}
                                 complete_cue.append(single_cue)
                             cues.append(complete_cue)
-                    list_to_json(cues, f'../data/cue_sequence/{filename}_{sequ_index}.json')
+                    output_path = f'{OUTPUT_DIR}/{filename}_{sequ_index}.json'
+                    if os.path.exists(output_path):
+                        print(f"Sequence {sequ_index} already exists for {filename}, skip writing.")
+                    else:
+                        list_to_json(cues, output_path)
         elif 'Sequ' in item.tag:
             if 'index' not in item.attrib:
                 continue
+            sequ_index = str(item.attrib['index'])
+            # 若该序列已生成，直接跳过处理
+            if missing_indices and sequ_index not in missing_indices:
+                print(f"Sequence {sequ_index} already exists for {filename}, skip processing.")
+                continue
             print('Sequence Num:', item.attrib['index'])
             cues = []
-            sequ_index = str(0)
+            # 使用顶层 Sequ 的真实 index，而不是固定为 0
             for cue in item:
                 complete_cue = []
                 if 'index' in cue.attrib:
@@ -121,4 +149,8 @@ for file in xml_files:
                         # print(single_cue)
                         complete_cue.append(single_cue)
                     cues.append(complete_cue)
-            list_to_json(cues, f'../data/cue_sequence/{filename}_{sequ_index}.json')
+            output_path = f'{OUTPUT_DIR}/{filename}_{sequ_index}.json'
+            if os.path.exists(output_path):
+                print(f"Sequence {sequ_index} already exists for {filename}, skip writing.")
+            else:
+                list_to_json(cues, output_path)

@@ -22,6 +22,8 @@ parser.add_argument('--metadata_checkpoint', type=str, default='checkpoints/meta
                     help='Path to MetaDataPredictor checkpoint')
 parser.add_argument('--prediction_threshold', type=float, default=0.5,
                     help='Threshold for cue count prediction (default: 0.5)')
+parser.add_argument('--restrict_show', type=str, default=None,
+                    help='Restrict retrieval to a specific show name (e.g., show6)')
 args = parser.parse_args()
 
 embedding = Embedding()
@@ -29,6 +31,72 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 audio_path='/data/dengjunyu/work/LightMuse/data/test/audio'
 cue_path='/data/dengjunyu/work/LightMuse/data/test/cue_aligned'
 cue_corpus_path = '/data/dengjunyu/work/LightMuse/data/cue_corpus.json'
+
+# 新增：按剧目重建语料库（从 timecode 与 cue_sequence）
+def build_corpus_for_show(show_name):
+    timecode_dir = '/data/dengjunyu/work/LightMuse/data/timecode'
+    cue_seq_dir = '/data/dengjunyu/work/LightMuse/data/cue_sequence'
+    timecode_file = os.path.join(timecode_dir, f'{show_name}.json')
+    if not os.path.exists(timecode_file):
+        print(f"Warning: timecode file not found for show '{show_name}' at {timecode_file}")
+        return []
+    try:
+        with open(timecode_file, 'r', encoding='utf-8') as f:
+            timecode_list = json.load(f)
+    except Exception as e:
+        print(f"Error loading timecode for show '{show_name}': {e}")
+        return []
+
+    corpus = []
+    for tc in timecode_list:
+        # 兼容 number/Num 字段
+        num = None
+        if isinstance(tc, dict):
+            num = tc.get('number')
+            if num is None and 'Num' in tc:
+                num = tc.get('Num')
+            if num is None:
+                # 一些 timecode 可能只有 'cue': [.., .., number]
+                cue_arr = tc.get('cue') if 'cue' in tc else None
+                if isinstance(cue_arr, list) and len(cue_arr) >= 3:
+                    num = cue_arr[2]
+        if num is None:
+            # 跳过无法定位编号的项
+            continue
+        try:
+            num_int = int(num)
+        except Exception:
+            # 畸形编号，跳过
+            continue
+
+        cue_seq_file = os.path.join(cue_seq_dir, f'{show_name}_{num_int}.json')
+        if not os.path.exists(cue_seq_file):
+            # 缺失对应序列，跳过
+            continue
+        try:
+            with open(cue_seq_file, 'r', encoding='utf-8') as f:
+                seq = json.load(f)
+            # 期望结构：最外层列表 -> 列表 -> 字典包含 CueDatas
+            # 将每个序列条目的 CueDatas 合并为一个语料项
+            # 这里保持与 cue_corpus.json 的项结构一致：{"CueDatas": [...], "number": <num>}
+            merged_cue_datas = []
+            if isinstance(seq, list):
+                for sub in seq:
+                    if isinstance(sub, list):
+                        for entry in sub:
+                            if isinstance(entry, dict) and 'CueDatas' in entry:
+                                cds = entry['CueDatas']
+                                if isinstance(cds, list):
+                                    merged_cue_datas.extend(cds)
+            corpus.append({
+                'number': str(num_int),
+                'CueDatas': merged_cue_datas
+            })
+        except Exception as e:
+            print(f"Error loading cue sequence for show '{show_name}' number {num_int}: {e}")
+            continue
+    print(f"Built restricted corpus for '{show_name}': {len(corpus)} items")
+    return corpus
 
 # 根据alignment_type参数选择模型路径
 if args.alignment_type == 'hard':
@@ -42,13 +110,17 @@ print(f"MetaDataPredictor checkpoint: {args.metadata_checkpoint}")
 
 # 加载 cue 语料库（用于检索）
 try:
-    with open(cue_corpus_path, 'r', encoding='utf-8') as f:
-        cue_corpus = json.load(f)
-    if not isinstance(cue_corpus, list):
-        raise ValueError('cue_corpus.json format error: expected a list of cues')
-    print(f"Loaded cue corpus: {len(cue_corpus)} items")
+    if args.restrict_show:
+        cue_corpus = build_corpus_for_show(args.restrict_show)
+        print(f"Restricted to show '{args.restrict_show}'. Corpus size: {len(cue_corpus)}")
+    else:
+        with open(cue_corpus_path, 'r', encoding='utf-8') as f:
+            cue_corpus = json.load(f)
+        if not isinstance(cue_corpus, list):
+            raise ValueError('cue_corpus.json format error: expected a list of cues')
+        print(f"Loaded cue corpus: {len(cue_corpus)} items")
 except Exception as e:
-    print(f"Error loading cue corpus from {cue_corpus_path}: {e}")
+    print(f"Error loading cue corpus: {e}")
     cue_corpus = []
 
 FLD = []  # 不再使用真实标注计算 FLD，将保持为空
@@ -331,7 +403,15 @@ for item in os.listdir(audio_path):
         # 构建 timecode（使用 cue 的 number 字段，如果不存在则回退为索引+1）
         for j, idx in enumerate(final_cue_idx):
             cue_item = cue_corpus[idx]
-            number = cue_item.get('number', idx + 1) if isinstance(cue_item, dict) else (idx + 1)
+            # 兼容 number/Num 字段并提供索引回退
+            if isinstance(cue_item, dict):
+                number = cue_item.get('number')
+                if number is None:
+                    number = cue_item.get('Num')
+                if number is None:
+                    number = idx + 1
+            else:
+                number = idx + 1
             new_timecode = {
                 "time": int(frame_indices_flat[j]),
                 "cue": [1, 1, number]

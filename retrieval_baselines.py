@@ -133,6 +133,8 @@ def evaluate_retrieval_method(method_name, retrieval_func, audio_path, cue_path)
     
     FLD = []
     all_final_cue = []
+    # 记录每个音乐文件的 FLD
+    per_file_fld = {}
     
     # 如果是频率统计方法，先计算频率统计
     cue_frequency_stats = None
@@ -249,6 +251,15 @@ def evaluate_retrieval_method(method_name, retrieval_func, audio_path, cue_path)
                 # 计算FLD值
                 fld = calculate_fid_from_features(true_cue_embedding_encoded, final_cue_embedding)
                 FLD.append(fld)
+                try:
+                    per_file_fld[filename] = float(fld)
+                except Exception:
+                    # 一些实现可能返回张量
+                    per_file_fld[filename] = float(fld.item()) if hasattr(fld, "item") else None
+                print(f"{method_name} — {filename}: FLD={per_file_fld[filename]:.4f}")
+            else:
+                per_file_fld[filename] = None
+                print(f"{method_name} — {filename}: No valid FLD")
                 
             all_final_cue.extend(final_cue)
 
@@ -265,10 +276,10 @@ def evaluate_retrieval_method(method_name, retrieval_func, audio_path, cue_path)
     print(f"Total inference time: {inference_time:.2f} seconds")
     print(f"Total retrieved cues: {len(all_final_cue)}")
     
-    return FLD, inference_time, len(all_final_cue)
+    return FLD, inference_time, len(all_final_cue), per_file_fld
 
 def main():
-    """主函数：运行所有检索基线方法"""
+    # 主函数：运行所有检索基线方法
     print("=" * 60)
     print("RETRIEVAL BASELINES EVALUATION")
     print("=" * 60)
@@ -294,14 +305,15 @@ def main():
     # 评估每种方法
     for method_name, method_func in methods.items():
         try:
-            fld_scores, inference_time, num_cues = evaluate_retrieval_method(
+            fld_scores, inference_time, num_cues, per_file_fld = evaluate_retrieval_method(
                 method_name, method_func, audio_path, cue_path
             )
             results[method_name] = {
                 'fld_scores': fld_scores,
                 'avg_fld': sum(fld_scores) / len(fld_scores) if fld_scores else float('inf'),
                 'inference_time': inference_time,
-                'num_cues': num_cues
+                'num_cues': num_cues,
+                'per_file_fld': per_file_fld,
             }
         except Exception as e:
             print(f"Error evaluating {method_name}: {str(e)}")
