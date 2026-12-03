@@ -1,1 +1,0 @@
-python /data/dengjunyu/work/LightMuse/test_retrieval_sample.py --use_softalign --alignment_type soft --count_method ceil --nms_radius 0 --smooth_kernel 1 --k_factor 2.5 --max_events 300 --density_scale 1.5 --device auto --auto_scale_percentile 80 --restrict_show haoyang

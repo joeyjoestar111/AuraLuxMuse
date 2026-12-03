@@ -23,3 +23,8 @@ __pycache__/
 
 *.tmp
 *.log
+.claude/
+.venv/
+legacy/old_outputs/
+*.pth
+*.pkl

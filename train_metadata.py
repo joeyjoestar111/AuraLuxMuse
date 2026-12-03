@@ -1,254 +1,192 @@
-import argparse
-import json
+"""Train window-level cue density models (TCN or Transformer).
+
+Each VGGish feature step covers ~0.96s. For every sliding window the
+label is the count of cue timestamps that fall within the window's time
+span. The density head predicts a non-negative lam[T] whose sum matches
+the in-window count (Smooth L1). Checkpoint is saved per backbone:
+
+    tcn        -> checkpoints/metadata_density_tcn.pth
+    transformer -> checkpoints/metadata_density_transformer.pth
+
+Controls via env vars: BACKBONE, LR, EPOCHS, BATCH_SIZE, PATIENCE.
+"""
+
 import os
 import sys
+from typing import List, Tuple
 
 import numpy as np
 import torch
 import torch.nn.functional as F
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+import torch.optim as optim
 from torch.utils.data import DataLoader, Dataset
 
 current_dir = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(os.path.join(current_dir, "torchvggish"))
 sys.path.append(current_dir)
 
-from models.cue_predictor import MetaDataPredictor, VGG
+from models.cue_predictor import VGG
+from models.density import build_density_model, default_checkpoint_name
 from utils.audio_processing import AudioProcessing
 from utils.embedding import Embedding
 
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
+AUDIO_TRAIN_PATH = 'data/train/audio'
+CUE_TRAIN_PATH = 'data/train/cue_aligned'
+AUDIO_VAL_PATH = 'data/val/audio'
+CUE_VAL_PATH = 'data/val/cue_aligned'
+CHECKPOINT_DIR = "./checkpoints"
+
+WINDOW_SIZE = 64
+WINDOW_STRIDE = 4
+INPUT_DIM = 128
 TIME_PER_FRAME = 1.0 / (30.0 * 0.96)
 
+BACKBONE = os.environ.get("BACKBONE", "tcn")
+LR = float(os.environ.get("LR", 1e-3))
+EPOCHS = int(os.environ.get("EPOCHS", 100))
+BATCH_SIZE = int(os.environ.get("BATCH_SIZE", 64))
+PATIENCE = int(os.environ.get("PATIENCE", 8))
 
-class WindowCountDataset(Dataset):
-    def __init__(self, windows_x: torch.Tensor, windows_y: torch.Tensor):
-        self.windows_x = windows_x
-        self.windows_y = windows_y
-
-    def __len__(self):
-        return self.windows_x.shape[0]
-
-    def __getitem__(self, idx):
-        return self.windows_x[idx], self.windows_y[idx]
+os.makedirs(CHECKPOINT_DIR, exist_ok=True)
 
 
-def build_windows(audio_dir: str, cue_dir: str, window_size: int, stride: int):
+def build_vgg_sequence(audio_dir: str) -> List[Tuple[str, torch.Tensor]]:
     ap = AudioProcessing(audio_dir)
     vgg = VGG().eval()
-    emb = Embedding()
-
-    xs, ys = [], []
-    for item in sorted(os.listdir(audio_dir)):
-        if not (item.endswith('.wav') or item.endswith('.mp3')):
-            continue
-
-        name = item[:-4]
-        if name == 'lianyungang':
-            continue
-
-        cue_file = os.path.join(cue_dir, name + '.json')
-        if not os.path.exists(cue_file):
-            continue
-
-        with torch.no_grad():
+    seqs = []
+    with torch.no_grad():
+        for item in os.listdir(audio_dir):
+            if not (item.endswith('.wav') or item.endswith('.mp3')):
+                continue
+            name = item[:-4]
+            print(f"Processing: {item}")
             audio_feature = ap.to_mel(item)
-            frame_features = vgg(audio_feature.to(torch.device("cpu"))).detach().cpu()  # [T, 128]
+            vgg_feature = vgg(audio_feature.to(torch.device("cpu")))
+            seqs.append((name, vgg_feature.detach().clone()))
+    return seqs
 
-        timelist_raw = emb.get_timelist(cue_file)
-        timelist_seconds = [float(t) * TIME_PER_FRAME for t in timelist_raw if t is not None]
 
-        total_frames = frame_features.shape[0]
-        for start in range(0, max(0, total_frames - window_size + 1), stride):
-            end = start + window_size
-            if end > total_frames:
-                break
+def load_timelist_seconds(cue_dir: str, name: str) -> List[float]:
+    emb = Embedding()
+    t_list = emb.get_timelist(os.path.join(cue_dir, name + ".json"))
+    return [float(t) * TIME_PER_FRAME for t in t_list if t is not None]
 
-            start_sec = start * TIME_PER_FRAME
-            end_sec = end * TIME_PER_FRAME
-            count_in_window = sum(1.0 for t in timelist_seconds if start_sec <= t < end_sec)
 
-            xs.append(frame_features[start:end].unsqueeze(0))
-            ys.append(torch.tensor([[float(count_in_window)]], dtype=torch.float32))
-
-    if len(xs) == 0:
-        return torch.empty(0, window_size, 128), torch.empty(0, 1)
-
+def make_windows(features: torch.Tensor, timelist_seconds: List[float],
+                 win_size: int = WINDOW_SIZE, stride: int = WINDOW_STRIDE):
+    T = features.shape[0]
+    xs, ys = [], []
+    for start in range(0, max(0, T - win_size + 1), stride):
+        end = start + win_size
+        if end > T:
+            break
+        start_sec = start * TIME_PER_FRAME
+        end_sec = end * TIME_PER_FRAME
+        cw = sum(1.0 for t in timelist_seconds if start_sec <= t < end_sec)
+        xs.append(features[start:end].unsqueeze(0))
+        ys.append(torch.tensor([[float(cw)]], dtype=torch.float32))
+    if not xs:
+        return torch.empty(0, win_size, INPUT_DIM), torch.empty(0, 1)
     return torch.cat(xs, dim=0), torch.cat(ys, dim=0)
 
 
-def predict_window_counts(model: torch.nn.Module, windows_x: torch.Tensor, device: torch.device, batch_size: int):
+class WindowCountDataset(Dataset):
+    def __init__(self, audio_dir: str, cue_dir: str):
+        pieces = []
+        for name, vgg_seq in build_vgg_sequence(audio_dir):
+            timelist = load_timelist_seconds(cue_dir, name)
+            X, Y = make_windows(vgg_seq, timelist)
+            if X.shape[0] > 0:
+                pieces.append((X, Y))
+        if not pieces:
+            self.X = torch.empty(0, WINDOW_SIZE, INPUT_DIM)
+            self.Y = torch.empty(0, 1)
+        else:
+            self.X = torch.cat([p[0] for p in pieces], dim=0)
+            self.Y = torch.cat([p[1] for p in pieces], dim=0)
+
+    def __len__(self):
+        return self.X.shape[0]
+
+    def __getitem__(self, idx):
+        return self.X[idx], self.Y[idx]
+
+
+def window_sum_loss(lam: torch.Tensor, c_w: torch.Tensor) -> torch.Tensor:
+    pred_counts = lam.sum(dim=1, keepdim=True)
+    return F.smooth_l1_loss(pred_counts, c_w)
+
+
+def train_epoch(model, loader, opt):
+    model.train()
+    total = 0.0
+    for X, Y in loader:
+        X, Y = X.to(device), Y.to(device)
+        opt.zero_grad()
+        loss = window_sum_loss(model(X), Y)
+        loss.backward()
+        opt.step()
+        total += loss.item()
+    return total / max(1, len(loader))
+
+
+def eval_epoch(model, loader):
     model.eval()
-    preds = []
+    total = mae = mse = 0.0
+    n = 0
     with torch.no_grad():
-        for i in range(0, windows_x.shape[0], batch_size):
-            x = windows_x[i:i + batch_size].to(device)  # [B, W, 128]
-            frame_pred = model(x.reshape(-1, x.shape[-1])).reshape(x.shape[0], x.shape[1])
-            window_pred = frame_pred.sum(dim=1, keepdim=True)
-            preds.append(window_pred.cpu())
-    return torch.cat(preds, dim=0).numpy().reshape(-1)
-
-
-def evaluate_metrics(model: torch.nn.Module, windows_x: torch.Tensor, windows_y: torch.Tensor, device: torch.device, batch_size: int):
-    y_true = windows_y.numpy().reshape(-1)
-    y_pred = predict_window_counts(model, windows_x, device, batch_size)
-
-    mae = float(mean_absolute_error(y_true, y_pred))
-    mse = float(mean_squared_error(y_true, y_pred))
-    rmse = float(np.sqrt(mse))
-    r2 = float(r2_score(y_true, y_pred))
-    bias = float(np.mean(y_pred - y_true))
-
-    return {
-        'mae': mae,
-        'mse': mse,
-        'rmse': rmse,
-        'r2': r2,
-        'bias_pred_minus_true': bias,
-        'mean_true': float(np.mean(y_true)),
-        'mean_pred': float(np.mean(y_pred)),
-    }
+        for X, Y in loader:
+            X, Y = X.to(device), Y.to(device)
+            lam = model(X)
+            pred = lam.sum(dim=1, keepdim=True)
+            total += window_sum_loss(lam, Y).item()
+            mae += torch.abs(pred - Y).mean().item()
+            mse += ((pred - Y) ** 2).mean().item()
+            n += 1
+    return total / max(1, n), mae / max(1, n), mse / max(1, n)
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Train MetaDataPredictor with density-aware window-count objective')
-    parser.add_argument('--train_audio_path', type=str, default='data/train/audio')
-    parser.add_argument('--train_cue_path', type=str, default='data/train/cue_aligned')
-    parser.add_argument('--val_audio_path', type=str, default='data/val/audio')
-    parser.add_argument('--val_cue_path', type=str, default='data/val/cue_aligned')
-    parser.add_argument('--window_size', type=int, default=64)
-    parser.add_argument('--window_stride', type=int, default=4)
-    parser.add_argument('--epochs', type=int, default=120)
-    parser.add_argument('--batch_size', type=int, default=64)
-    parser.add_argument('--eval_batch_size', type=int, default=512)
-    parser.add_argument('--lr', type=float, default=1e-3)
-    parser.add_argument('--weight_decay', type=float, default=1e-4)
-    parser.add_argument('--grad_clip', type=float, default=1.0)
-    parser.add_argument('--positive_weight', type=float, default=2.0, help='Extra weight for windows with count > 0')
-    parser.add_argument('--poisson_loss_weight', type=float, default=0.2, help='Weight for Poisson NLL on window counts')
-    parser.add_argument('--mean_loss_weight', type=float, default=0.2, help='Weight for batch-level mean count alignment')
-    parser.add_argument('--patience', type=int, default=12)
-    parser.add_argument('--seed', type=int, default=42)
-    parser.add_argument('--reset_checkpoint', action='store_true', help='Ignore existing metadata_model.pth and train from scratch')
-    parser.add_argument('--checkpoint_dir', type=str, default='./checkpoints')
-    parser.add_argument('--history_path', type=str, default='./all_outputs/metadata_predictor_train_history.json')
-    args = parser.parse_args()
+    print(f"Building datasets: WINDOW_SIZE={WINDOW_SIZE}, STRIDE={WINDOW_STRIDE}")
+    train_ds = WindowCountDataset(AUDIO_TRAIN_PATH, CUE_TRAIN_PATH)
+    val_ds = WindowCountDataset(AUDIO_VAL_PATH, CUE_VAL_PATH)
+    print(f"Train windows: {len(train_ds)}, Val windows: {len(val_ds)}")
 
-    torch.manual_seed(args.seed)
-    np.random.seed(args.seed)
+    if len(train_ds) > 0:
+        t_lab = train_ds.Y.numpy().reshape(-1)
+        v_lab = val_ds.Y.numpy().reshape(-1)
+        print(f"Train labels — mean: {np.mean(t_lab):.4f}, nonzero: {np.mean(t_lab > 0):.4f}, max: {np.max(t_lab):.1f}")
+        print(f"Val labels   — mean: {np.mean(v_lab):.4f}, nonzero: {np.mean(v_lab > 0):.4f}, max: {np.max(v_lab):.1f}")
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    os.makedirs(args.checkpoint_dir, exist_ok=True)
-    os.makedirs(os.path.dirname(args.history_path), exist_ok=True)
+    train_loader = DataLoader(train_ds, batch_size=BATCH_SIZE, shuffle=True)
+    val_loader = DataLoader(val_ds, batch_size=BATCH_SIZE, shuffle=False)
 
-    metadata_predictor_path = os.path.join(args.checkpoint_dir, 'metadata_model.pth')
+    model = build_density_model(BACKBONE.lower()).to(device)
+    ckpt_path = os.path.join(CHECKPOINT_DIR, default_checkpoint_name(BACKBONE.lower()))
 
-    print(f"Using device: {device}")
-    print("Building train windows...")
-    train_x, train_y = build_windows(args.train_audio_path, args.train_cue_path, args.window_size, args.window_stride)
-    print("Building val windows...")
-    val_x, val_y = build_windows(args.val_audio_path, args.val_cue_path, args.window_size, args.window_stride)
-
-    if train_x.shape[0] == 0 or val_x.shape[0] == 0:
-        raise RuntimeError('No train/val windows built. Check audio/cue paths and data files.')
-
-    print(f"Train windows: {train_x.shape[0]}, Val windows: {val_x.shape[0]}")
-    print(f"Train label mean: {train_y.mean().item():.4f}, Val label mean: {val_y.mean().item():.4f}")
-
-    train_loader = DataLoader(WindowCountDataset(train_x, train_y), batch_size=args.batch_size, shuffle=True)
-
-    model = MetaDataPredictor(input_dim=128, hidden_dim=256, output_dim=1).to(device)
-    if os.path.exists(metadata_predictor_path) and not args.reset_checkpoint:
-        model.load_state_dict(torch.load(metadata_predictor_path, map_location=device))
-        print(f"Loaded existing checkpoint: {metadata_predictor_path}")
-
-    optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
-
-    best_val_mae = float('inf')
-    patience_count = 0
-    history = []
-
-    for epoch in range(1, args.epochs + 1):
-        model.train()
-        train_loss = 0.0
-
-        for batch_x, batch_y in train_loader:
-            batch_x = batch_x.to(device)  # [B, W, 128]
-            batch_y = batch_y.to(device)  # [B, 1]
-
-            pred_frame = model(batch_x.reshape(-1, batch_x.shape[-1])).reshape(batch_x.shape[0], batch_x.shape[1])
-            pred_count = pred_frame.sum(dim=1, keepdim=True)
-
-            sample_weight = 1.0 + args.positive_weight * (batch_y > 0).float()
-            huber_per_sample = F.smooth_l1_loss(pred_count, batch_y, reduction='none')
-            huber_loss = (huber_per_sample * sample_weight).mean()
-
-            poisson_loss = F.poisson_nll_loss(
-                pred_count.clamp(min=1e-6),
-                batch_y,
-                log_input=False,
-                full=True,
-                reduction='mean',
-            )
-            mean_loss = F.l1_loss(pred_count.mean(), batch_y.mean())
-            loss = huber_loss + args.poisson_loss_weight * poisson_loss + args.mean_loss_weight * mean_loss
-
-            optimizer.zero_grad()
-            loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=args.grad_clip)
-            optimizer.step()
-
-            train_loss += loss.item()
-
-        train_loss /= max(1, len(train_loader))
-        val_metrics = evaluate_metrics(model, val_x, val_y, device, args.eval_batch_size)
-
-        log_item = {
-            'epoch': epoch,
-            'train_loss': float(train_loss),
-            **val_metrics,
-        }
-        history.append(log_item)
-
-        print(
-            f"Epoch {epoch:03d} | "
-            f"train_loss={train_loss:.6f} | "
-            f"val_mae={val_metrics['mae']:.6f} | "
-            f"val_rmse={val_metrics['rmse']:.6f} | "
-            f"val_r2={val_metrics['r2']:.6f} | "
-            f"val_bias={val_metrics['bias_pred_minus_true']:.6f}"
-        )
-
-        if val_metrics['mae'] < best_val_mae:
-            best_val_mae = val_metrics['mae']
-            patience_count = 0
-            torch.save(model.state_dict(), metadata_predictor_path)
-            print(f"Saved best checkpoint to {metadata_predictor_path} (val_mae={best_val_mae:.6f})")
+    opt = optim.Adam(model.parameters(), lr=LR)
+    best_val = float('inf')
+    patience = 0
+    for epoch in range(1, EPOCHS + 1):
+        tr = train_epoch(model, train_loader, opt)
+        vl, mae, mse = eval_epoch(model, val_loader)
+        print(f"Epoch {epoch:03d} | train_loss={tr:.6f} val_loss={vl:.6f} MAE={mae:.4f} MSE={mse:.4f}")
+        if vl < best_val:
+            best_val = vl
+            patience = 0
+            torch.save(model.state_dict(), ckpt_path)
+            print(f"Saved best to {ckpt_path}")
         else:
-            patience_count += 1
-            if patience_count >= args.patience:
-                print("Early stopping triggered.")
+            patience += 1
+            if patience >= PATIENCE:
+                print("Early stopping.")
                 break
 
-    with open(args.history_path, 'w', encoding='utf-8') as f:
-        json.dump(
-            {
-                'window_size': args.window_size,
-                'window_stride': args.window_stride,
-                'epochs': args.epochs,
-                'batch_size': args.batch_size,
-                'lr': args.lr,
-                'positive_weight': args.positive_weight,
-                'poisson_loss_weight': args.poisson_loss_weight,
-                'mean_loss_weight': args.mean_loss_weight,
-                'best_val_mae': best_val_mae,
-                'history': history,
-            },
-            f,
-            ensure_ascii=False,
-            indent=2,
-        )
-    print(f"Saved training history to {args.history_path}")
+    model.load_state_dict(torch.load(ckpt_path))
+    vl, mae, mse = eval_epoch(model, val_loader)
+    print(f"Final | val_loss={vl:.6f} MAE={mae:.4f} MSE={mse:.4f}")
 
 
 if __name__ == '__main__':

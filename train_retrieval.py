@@ -1,6 +1,8 @@
+import os
 import sys
-sys.path.append("/data/dengjunyu/work/LightMuse/torchvggish")
-sys.path.append("/data/dengjunyu/work/LightMuse")
+REPO_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(os.path.join(REPO_DIR, "torchvggish"))
+sys.path.append(REPO_DIR)
 import torch
 import torch.nn as nn
 import torch.optim as optim
@@ -35,8 +37,8 @@ max_len = 512
 
 embedding = Embedding()
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-audio_path='/data/dengjunyu/work/LightMuse/data/train/audio'
-cue_path='/data/dengjunyu/work/LightMuse/data/train/cue_aligned'
+audio_path=os.path.join(REPO_DIR, 'data', 'train', 'audio')
+cue_path=os.path.join(REPO_DIR, 'data', 'train', 'cue_aligned')
 
 parser = argparse.ArgumentParser(description='Train retrieval with optional PAMoE and Soft Alignment')
 parser.add_argument('--use_pamoe', action='store_true', help='Enable PAMoE gated model with preference vector')
@@ -64,7 +66,7 @@ if device.type == 'cuda':
     torch.set_float32_matmul_precision('high')
 
 # 类型映射（供SoftAlign使用）
-type_mapping_path = '/data/dengjunyu/work/LightMuse/type.json'
+type_mapping_path = os.path.join(REPO_DIR, 'type.json')
 if args.use_softalign and os.path.exists(type_mapping_path):
     with open(type_mapping_path, 'r', encoding='utf-8') as f:
         type_mapping = json.load(f)
